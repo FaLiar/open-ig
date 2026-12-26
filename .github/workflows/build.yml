@@ -1,0 +1,35 @@
+name: Build Open-IG (Java 8+)
+
+on:
+  push:
+    branches: [ master, main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Forráskód letöltése
+        uses: actions/checkout@v4
+
+      - name: Java 21 beállítása
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+
+      - name: Fordítás Java 8 kompatibilitással és JAR készítése
+        run: |
+          mkdir -p build/classes
+          find src -name "*.java" > sources.txt
+          javac --release 8 -encoding UTF-8 -d build/classes @sources.txt
+          cp -r src/* build/classes/
+          find build/classes -name "*.java" -delete
+          jar cfe open-ig-custom.jar hu.openig.Startup -C build/classes .
+
+      - name: Kész JAR feltöltése letöltéshez
+        uses: actions/upload-artifact@v4
+        with:
+          name: open-ig-custom-jar
+          path: open-ig-custom.jar
