@@ -28,6 +28,7 @@ import hu.openig.ui.*;
 import hu.openig.ui.UIMouse.*;
 import hu.openig.ui.UIMouse.Button;
 import hu.openig.utils.*;
+import hu.openig.mechanics.CustomSwitches;
 
 /**
  * The planet surface rendering screen.
@@ -340,6 +341,10 @@ public class PlanetScreen extends ScreenBase implements GroundwarWorld {
     @Override
     public boolean keyboard(KeyEvent e) {
         boolean rep = false;
+        if (CustomSwitches.handleGroundwarKey(e)) {
+            return true;
+        }
+
         switch (e.getKeyCode()) {
         case KeyEvent.VK_UP:
             render.incrementOffsetY(28);
@@ -1529,7 +1534,13 @@ public class PlanetScreen extends ScreenBase implements GroundwarWorld {
             }
             if (battle != null && preparingGroundBattle) {
                 drawNextVehicleToDeploy(g2);
+            if (battle != null && CustomSwitches.groundwarPlayerAI) {
+                commons.text().paintTo(g2, 10, height - 20, 10, TextRenderer.YELLOW, "AI IRÁNYÍTÁS AKTÍV [Alt+1]");
             }
+
+            }
+
+
         }
         /** Cost of paving a surface location. */
         int pavementPrice(Tile tile) {
