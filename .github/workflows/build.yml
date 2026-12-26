@@ -1,8 +1,6 @@
-name: Build Open-IG (Java 8+)
+name: Build Open-IG (0.95.267.001)
 
 on:
-  push:
-    branches: [ master, main ]
   workflow_dispatch:
 
 jobs:
@@ -11,10 +9,10 @@ jobs:
 
     steps:
       - name: Forráskód letöltése
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Java 21 beállítása
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           java-version: '21'
           distribution: 'temurin'
@@ -26,10 +24,10 @@ jobs:
           javac --release 8 -encoding UTF-8 -d build/classes @sources.txt
           cp -r src/* build/classes/
           find build/classes -name "*.java" -delete
-          jar cfe open-ig-custom.jar hu.openig.Startup -C build/classes .
+          jar cfe open-ig-0.95.267.001.jar hu.openig.Startup -C build/classes .
 
       - name: Kész JAR feltöltése letöltéshez
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
-          name: open-ig-custom-jar
-          path: open-ig-custom.jar
+          name: open-ig-0.95.267.001
+          path: open-ig-0.95.267.001.jar
