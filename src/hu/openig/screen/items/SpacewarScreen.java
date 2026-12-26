@@ -17,6 +17,7 @@ import hu.openig.core.Pair;
 import hu.openig.core.SimulationSpeed;
 import hu.openig.mechanics.AITest;
 import hu.openig.mechanics.AIUser;
+import hu.openig.mechanics.BattleSimulator;
 import hu.openig.mechanics.CustomSwitches;
 import hu.openig.mechanics.FreeFormSpaceWarMovementHandler;
 import hu.openig.mechanics.SpaceWarMovementHandler;
