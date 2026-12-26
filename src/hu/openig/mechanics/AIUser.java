@@ -152,7 +152,7 @@ public class AIUser implements AIManager {
 
     @Override
     public void groundBattle(GroundwarWorld battle) {
-
+        CustomSwitches.runPlayerGroundwarAI(p, battle);
     }
 
     @Override
