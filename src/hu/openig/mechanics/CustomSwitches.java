@@ -2,24 +2,27 @@ package hu.openig.mechanics;
 
 import java.awt.Toolkit;
 import java.awt.event.KeyEvent;
+import java.util.List;
 import javax.sound.sampled.AudioFormat;
 import javax.sound.sampled.AudioSystem;
 import javax.sound.sampled.SourceDataLine;
 import hu.openig.core.Action0;
 import hu.openig.model.GroundwarWorld;
 import hu.openig.model.Player;
+import hu.openig.model.SpacewarStructure;
+import hu.openig.model.SpacewarWorld;
 
 public final class CustomSwitches {
     private CustomSwitches() { }
 
-    /** Földi csata játékos AI irányítás kapcsolója (Alt + 1). */
-    public static boolean groundwarPlayerAI = false;
+    /** Földi és űrcsata játékos AI irányítás kapcsolója (Alt + 1). */
+    public static boolean battlePlayerAI = false;
 
-    /** Billentyűkezelés (Alt + 1). */
-    public static boolean handleGroundwarKey(KeyEvent e) {
+    /** Billentyűkezelés (Alt + 1) – működik földi és űrcsatában is. */
+    public static boolean handleBattleKey(KeyEvent e) {
         if (e.getKeyCode() == KeyEvent.VK_1 && e.isAltDown() && !e.isControlDown()) {
-            groundwarPlayerAI = !groundwarPlayerAI;
-            playToggleSound(groundwarPlayerAI);
+            battlePlayerAI = !battlePlayerAI;
+            playToggleSound(battlePlayerAI);
             e.consume();
             return true;
         }
@@ -28,7 +31,7 @@ public final class CustomSwitches {
 
     /** Földi csata AI futtatása: egyszerre ad ki parancsot az összes egységnek. */
     public static void runPlayerGroundwarAI(Player player, GroundwarWorld war) {
-        if (!groundwarPlayerAI || player == null || war == null) {
+        if (!battlePlayerAI || player == null || war == null) {
             return;
         }
         AIGroundwar ai = new AIGroundwar(player, war);
@@ -36,6 +39,14 @@ public final class CustomSwitches {
         for (Action0 act : ai.actions) {
             act.invoke();
         }
+    }
+
+    /** Űrcsata AI futtatása: az inaktív (tétlen) hajókat az AI vezérli. */
+    public static void runPlayerSpacewarAI(Player player, SpacewarWorld war, List<SpacewarStructure> idles) {
+        if (!battlePlayerAI || player == null || war == null) {
+            return;
+        }
+        AI.defaultAttackBehavior(war, idles, player);
     }
 
     /** Hangjelzés be- és kikapcsoláskor. */
