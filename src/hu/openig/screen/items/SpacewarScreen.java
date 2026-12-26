@@ -3849,6 +3849,9 @@ public class SpacewarScreen extends ScreenBase implements SpacewarWorld {
 
     @Override
     public boolean keyboard(KeyEvent e) {
+        if (CustomSwitches.handleBattleKey(e)) {
+            return true;
+        }
         if (e.getKeyChar() == 's' || e.getKeyChar() == 'S') {
             if (stopButton.enabled) {
                 doStopSelectedShips();
