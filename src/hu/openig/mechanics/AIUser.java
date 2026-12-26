@@ -189,6 +189,7 @@ public class AIUser implements AIManager {
         }
         @Override
         public SpacewarAction spaceBattle(List<SpacewarStructure> idles) {
+            CustomSwitches.runPlayerSpacewarAI(p, world, idles);
             return SpacewarAction.CONTINUE;
         }
         @Override
