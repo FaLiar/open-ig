@@ -341,9 +341,10 @@ public class PlanetScreen extends ScreenBase implements GroundwarWorld {
     @Override
     public boolean keyboard(KeyEvent e) {
         boolean rep = false;
-        if (CustomSwitches.handleGroundwarKey(e)) {
+        if (CustomSwitches.handleBattleKey(e)) {
             return true;
         }
+
 
         switch (e.getKeyCode()) {
         case KeyEvent.VK_UP:
@@ -1534,9 +1535,10 @@ public class PlanetScreen extends ScreenBase implements GroundwarWorld {
             }
             if (battle != null && preparingGroundBattle) {
                 drawNextVehicleToDeploy(g2);
-            if (battle != null && CustomSwitches.groundwarPlayerAI) {
-                commons.text().paintTo(g2, 10, height - 20, 10, TextRenderer.YELLOW, "AI IRÁNYÍTÁS AKTÍV [Alt+1]");
+            if (battle != null && preparingGroundBattle) {
+                drawNextVehicleToDeploy(g2);
             }
+
 
             }
 
